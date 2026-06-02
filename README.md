@@ -68,3 +68,29 @@ This project is built as a complete end-to-end customer churn prediction system 
 
 ## Interview preparation
 See `interview_questions.md` for curated questions and case studies.
+
+## Quick start
+
+1. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Download the Telco Customer Churn CSV and place it at `data/telco_customer_churn.csv`.
+
+3. Train a model (this will save a model bundle to `models/churn_model.joblib`):
+
+```bash
+python src/pipeline.py --data data/telco_customer_churn.csv --out models/churn_model.joblib
+```
+
+4. Run the Streamlit app and upload a CSV of customers to get predictions:
+
+```bash
+streamlit run src/deploy_streamlit.py
+```
+
+Notes:
+- The pipeline trains a simple logistic regression and saves a bundle containing the model, encoder, and scaler.
+- Adjust hyperparameters by editing `src/pipeline.py`.
