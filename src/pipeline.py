@@ -42,7 +42,15 @@ def build_and_train(df: pd.DataFrame, test_size: float = 0.2, random_state: int 
     if numeric_cols:
         X_enc, scaler = scale_numeric_features(X_enc, numeric_cols)
 
-    X_train, X_test, y_train, y_test = train_test_split(X_enc, y, test_size=test_size, random_state=random_state, stratify=y)
+    try:
+        X_train, X_test, y_train, y_test = train_test_split(
+            X_enc, y, test_size=test_size, random_state=random_state, stratify=y
+        )
+    except ValueError:
+        # Fallback for very small datasets where stratify is not possible
+        X_train, X_test, y_train, y_test = train_test_split(
+            X_enc, y, test_size=test_size, random_state=random_state
+        )
 
     model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
